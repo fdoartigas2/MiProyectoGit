@@ -1,56 +1,73 @@
 # AstroEventos Android
 
-Aplicación móvil para Android que permite manejar y visualizar eventos astronómicos.
+Aplicación móvil para Android que permite visualizar eventos astronómicos como puestas y salidas de sol, fases lunares, eclipses y más.
 
 ## Descripción
-Esta aplicación muestra información detallada sobre eventos astronómicos como:
-- Puestas y salidas de sol urbanas
-- Eclipses solares y lunares
-- Fases de la Luna
-- Otros eventos celestes visibles
-
-Cada evento incluye:
-- Título descriptivo
-- Fecha de ocurrencia
-- Lugar de visibilidad
-- Hora exacta del evento
+Esta aplicación muestra eventos astronómicos basados en la ubicación GPS del usuario, permitiendo filtrar por vista diaria, semanal o mensual.
 
 ## Características
-- **Localización GPS**: Detección automática de la ubicación del usuario para mostrar eventos visibles desde su posición
-- **Filtros de tiempo**: 
-  - Eventos diarios
-  - Eventos semanales
-  - Eventos mensuales
-- **Interfaz intuitiva**: Diseño moderno y fácil de usar
+- **Eventos astronómicos**: Salidas/puestas de sol, fases lunares, eclipses, lluvias de meteoros
+- **Información detallada**: Cada evento muestra título, fecha, hora y ubicación
+- **Localización GPS**: Obtiene automáticamente la ubicación del usuario
+- **Filtros de tiempo**: Vista diaria, semanal y mensual de eventos
+- **Diseño Material**: Interfaz moderna siguiendo las guías de Material Design
 
 ## Requisitos
-- Android 8.0 o superior
-- Permiso de ubicación (GPS) activado
-- Conexión a internet para sincronización de datos astronómicos
+- Android 8.0 (API 26) o superior
+- Permiso de ubicación GPS
+- Conexión a internet (opcional para geocodificación)
 
-## Instalación
-1. Clonar este repositorio
-2. Abrir el proyecto en Android Studio
-3. Compilar y ejecutar en un dispositivo o emulador Android
+## Tecnologías
+- **Lenguaje**: Kotlin
+- **Arquitectura**: MVVM (Model-View-ViewModel)
+- **Componentes**:
+  - Android Location Services (GPS)
+  - RecyclerView con ListAdapter
+  - LiveData y ViewModel
+  - Corrutinas para operaciones asíncronas
+  - Material Design Components
 
 ## Estructura del Proyecto
 ```
-app/
-├── src/
-│   ├── main/
-│   │   ├── java/          # Código fuente Java/Kotlin
-│   │   ├── res/           # Recursos (layouts, strings, drawables)
-│   │   └── AndroidManifest.xml
-│   └── test/              # Tests unitarios
-├── build.gradle
-└── README.md
+app/src/main/
+├── java/com/astroeventos/
+│   ├── data/
+│   │   ├── EventRepository.kt    # Lógica de generación de eventos
+│   │   └── LocationManager.kt    # Gestión de ubicación GPS
+│   ├── model/
+│   │   └── AstroEvent.kt         # Modelos de datos
+│   └── ui/
+│       ├── MainActivity.kt       # Activity principal
+│       ├── MainViewModel.kt      # ViewModel
+│       └── EventAdapter.kt       # Adaptador para RecyclerView
+└── res/
+    ├── layout/                   # Diseños XML
+    ├── values/                   # Colores, strings, temas
+    ├── drawable/                 # Iconos y fondos
+    └── menu/                     # Menús
 ```
 
-## Tecnologías Utilizadas
-- **Lenguaje**: Kotlin/Java
-- **API de ubicación**: Android Location Services
-- **Cálculos astronómicos**: Librería especializada en efemérides
-- **UI**: Material Design
+## Tipos de Eventos
+- 🌅 Salida del Sol
+- 🌇 Puesta del Sol  
+- 🌙 Fases de la Luna (Nueva, Creciente, Llena, Menguante)
+- 🌑 Eclipse Solar
+- 🌕 Eclipse Lunar
+- ☄️ Lluvia de Meteoros
+- ⭐ Conjunciones Planetarias
+- 🌍 Equinoccios y Solsticios
+
+## Instalación
+1. Clona este repositorio
+2. Abre el proyecto en Android Studio
+3. Sincroniza las dependencias de Gradle
+4. Ejecuta en un dispositivo o emulador Android
+
+## Permisos
+La aplicación solicita los siguientes permisos:
+- `ACCESS_FINE_LOCATION`: Para obtener la ubicación GPS precisa
+- `ACCESS_COARSE_LOCATION`: Para ubicación aproximada
+- `INTERNET`: Para posibles actualizaciones de datos
 
 ## Licencia
-Este proyecto es de uso educativo.
+Proyecto educativo para demostración de uso de GIT y desarrollo Android.
