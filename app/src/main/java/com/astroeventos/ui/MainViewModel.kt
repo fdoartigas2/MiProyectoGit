@@ -17,8 +17,8 @@ sealed class LocationStatus {
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val eventRepository = EventRepository()
     private val locationManager = LocationManager(application)
+    private lateinit var eventRepository: EventRepository
 
     private val _events = MutableLiveData<List<AstroEvent>>()
     val events: LiveData<List<AstroEvent>> = _events
@@ -28,6 +28,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _locationStatus = MutableLiveData<LocationStatus>()
     val locationStatus: LiveData<LocationStatus> = _locationStatus
+    
+    // Expose address from LocationManager for UI
+    val address: LiveData<String> = locationManager.address
 
     var currentFilter: EventFilter = EventFilter.DAILY
         private set
@@ -45,16 +48,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val location = locationManager.requestFreshLocation()
             
             if (location != null) {
-                _locationStatus.value = LocationStatus.Success(
-                    String.format("%.4f°, %.4f°", location.latitude, location.longitude)
-                )
+                // Get address from reverse geocoding
+                val address = locationManager.getCurrentAddress() 
+                    ?: String.format("%.4f°, %.4f°", location.latitude, location.longitude)
+                
+                _locationStatus.value = LocationStatus.Success(address)
                 loadEvents(location)
             } else {
                 // Use default location (e.g., Madrid) if GPS fails
                 val defaultLocation = UserLocation(40.4168, -3.7038)
-                _locationStatus.value = LocationStatus.Success(
-                    "Ubicación por defecto: 40.4168°, -3.7038°"
-                )
+                val defaultAddress = "Ubicación por defecto: Madrid, España"
+                _locationStatus.value = LocationStatus.Success(defaultAddress)
                 loadEvents(defaultLocation)
             }
         }
@@ -65,6 +69,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             _isLoading.value = true
             
             try {
+                // Initialize repository with locationManager to get cached address
+                eventRepository = EventRepository(locationManager)
+                
                 val loc = location ?: locationManager.getCurrentLocation() 
                     ?: UserLocation(40.4168, -3.7038) // Default to Madrid
                 

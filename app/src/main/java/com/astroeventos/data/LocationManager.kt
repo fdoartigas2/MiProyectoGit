@@ -3,8 +3,12 @@ package com.astroeventos.data
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.location.Address
+import android.location.Geocoder
 import android.location.Location
+import android.os.Build
 import android.os.Looper
+import android.util.Log
 import androidx.core.content.ContextCompat
 import com.astroeventos.model.UserLocation
 import com.google.android.gms.location.*
@@ -12,15 +16,19 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
+import java.io.IOException
+import java.util.Locale
 
 /**
- * Location manager for getting user GPS coordinates
+ * Location manager for getting user GPS coordinates and reverse geocoding
  */
 class LocationManager(private val context: Context) {
 
     private val fusedLocationClient: FusedLocationProviderClient by lazy {
         LocationServices.getFusedLocationProviderClient(context)
     }
+
+    private var currentAddress: String? = null
 
     /**
      * Check if location permissions are granted
@@ -42,7 +50,10 @@ class LocationManager(private val context: Context) {
 
         return try {
             val location = fusedLocationClient.lastLocation.await()
-            location?.toUserLocation()
+            location?.toUserLocation()?.also { userLocation ->
+                // Perform reverse geocoding to get city name
+                getAddressFromCoordinates(userLocation.latitude, userLocation.longitude)
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             null
@@ -68,7 +79,10 @@ class LocationManager(private val context: Context) {
         val locationCallback = object : LocationCallback() {
             override fun onLocationResult(result: LocationResult) {
                 result.lastLocation?.let { location ->
-                    trySend(location.toUserLocation())
+                    val userLocation = location.toUserLocation()
+                    trySend(userLocation)
+                    // Update address when location changes significantly
+                    getAddressFromCoordinates(userLocation.latitude, userLocation.longitude)
                 }
             }
         }
@@ -113,10 +127,73 @@ class LocationManager(private val context: Context) {
                 Looper.getMainLooper()
             )
 
-            tcs.task.await()?.toUserLocation()
+            tcs.task.await()?.toUserLocation()?.also { userLocation ->
+                getAddressFromCoordinates(userLocation.latitude, userLocation.longitude)
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             null
+        }
+    }
+
+    /**
+     * Get the current cached address
+     */
+    fun getCurrentAddress(): String? = currentAddress
+
+    /**
+     * Convert coordinates to human-readable address (City, Country)
+     * Uses Geocoder API with support for different Android versions
+     */
+    fun getAddressFromCoordinates(latitude: Double, longitude: Double): String? {
+        return try {
+            val addresses: List<Address>? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // Android 13+ uses lambda callback
+                val result = arrayOfNulls<List<Address>>(1)
+                Geocoder(context, Locale.getDefault()).getFromLocation(
+                    latitude,
+                    longitude,
+                    1
+                ) { addressList ->
+                    result[0] = addressList
+                }
+                result[0]
+            } else {
+                // Older versions (deprecated but still functional)
+                @Suppress("DEPRECATION")
+                Geocoder(context, Locale.getDefault()).getFromLocation(latitude, longitude, 1)
+            }
+
+            if (!addresses.isNullOrEmpty()) {
+                val address = addresses[0]
+                val cityName = address.locality 
+                    ?: address.subAdminArea 
+                    ?: address.adminArea 
+                    ?: "Ubicación desconocida"
+                val countryName = address.countryName ?: ""
+                
+                val fullAddress = if (countryName.isNotEmpty()) {
+                    "$cityName, $countryName"
+                } else {
+                    cityName
+                }
+                
+                currentAddress = fullAddress
+                Log.d("LocationManager", "Dirección obtenida: $fullAddress")
+                fullAddress
+            } else {
+                Log.w("LocationManager", "No se encontró dirección para las coordenadas")
+                currentAddress = "Coordenadas obtenidas"
+                currentAddress
+            }
+        } catch (e: IOException) {
+            Log.e("LocationManager", "Error de IO en Geocoder", e)
+            currentAddress = "Ubicación no disponible"
+            currentAddress
+        } catch (e: IllegalArgumentException) {
+            Log.e("LocationManager", "Coordenadas inválidas", e)
+            currentAddress = "Coordenadas inválidas"
+            currentAddress
         }
     }
 

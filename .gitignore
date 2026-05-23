@@ -1,105 +1,48 @@
 ```
-# Android
-*.apk
-*.aar
-*.dex
-
-# Gradle
-.gradle/
-build/
-
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log Files
-*.log
-
-# Android Studio Navigation editor temp files
-.navigation/
-
-# External native build folder generated in Android Studio 2.2 and later
-.externalNativeBuild
-
-# NDK
-obj/
-
-# IntelliJ IDEA
-.idea/
-*.iml
-*.iws
+# Compiled and build artifacts
 *.class
-*.jar
-*.war
-*.ear
-
-# Generated files
-gen/
-out/
-
-# Debug
-debug/
-
-# Release
-release/
-
-# Coverage
-coverage/
-*.ec
-
-# Environment
-.env
-.env.local
-.env.*
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.out
+build/
+dist/
 
 # Dependencies
 node_modules/
 venv/
 .venv/
 __pycache__/
-*.pyc
-$py.class
-*.so
-.Python
-env/
-.venv/
-venv/
-ENV/
-.ENV/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.git/
 .mypy_cache/
 .pytest_cache/
-.hypothesis/
+target/
+.gradle/
 
-# Compiled Binary files
-*.class
-*.o
-*.obj
-*.out
-*.dll
-*.so
-*.a
-*.lib
-*.dylib
-*.exe
-
-# Editor
-*.swp
-*.swo
+# Logs and temp files
+*.log
 *.tmp
+*.swp
 
-# System
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+.idea/
+
+# System files
 .DS_Store
 Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
 
 # Compressed files
 *.zip
