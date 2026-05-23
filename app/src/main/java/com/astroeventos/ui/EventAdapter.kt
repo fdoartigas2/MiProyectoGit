@@ -4,11 +4,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.astroeventos.R
 import com.astroeventos.model.AstroEvent
+import com.astroeventos.model.EventType
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -47,14 +49,16 @@ class EventAdapter(
 
             // Set event type color
             val colorRes = when (event.eventType) {
-                EventType.SUNRISE, EventType.SUNSET -> R.color.sun_events
+                EventType.SUNRISE, EventType.SUNSET, EventType.DAWN, EventType.DUSK -> R.color.sun_events
                 EventType.MOONRISE, EventType.MOONSET -> R.color.moon_events
                 EventType.NEW_MOON, EventType.FIRST_QUARTER, 
-                EventType.FULL_MOON, EventType.LAST_QUARTER -> R.color.moon_phases
+                EventType.FULL_MOON, EventType.LAST_QUARTER,
+                EventType.WAXING_CRESCENT, EventType.WAXING_GIBBOUS,
+                EventType.WANING_GIBBOUS, EventType.WANING_CRESCENT -> R.color.moon_phases
                 EventType.SOLAR_ECLIPSE, EventType.LUNAR_ECLIPSE -> R.color.eclipse_events
                 else -> R.color.other_events
             }
-            textEventType.setTextColor(itemView.context.getColor(colorRes))
+            textEventType.setTextColor(ContextCompat.getColor(itemView.context, colorRes))
 
             itemView.setOnClickListener {
                 onItemClick(event)

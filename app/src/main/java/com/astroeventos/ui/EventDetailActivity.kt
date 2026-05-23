@@ -30,15 +30,15 @@ class EventDetailActivity : AppCompatActivity() {
 
     private fun displayEventDetails(event: AstroEvent) {
         // Configurar color según tipo de evento
-        val colorRes = when (event.type) {
+        val colorRes = when (event.eventType) {
             EventType.SUNRISE -> R.color.sunrise_color
             EventType.SUNSET -> R.color.sunset_color
             EventType.MOONRISE -> R.color.moonrise_color
             EventType.MOONSET -> R.color.moonset_color
             EventType.FULL_MOON -> R.color.full_moon_color
             EventType.NEW_MOON -> R.color.new_moon_color
-            EventType.ECLIPSE_SOLAR -> R.color.eclipse_solar_color
-            EventType.ECLIPSE_LUNAR -> R.color.eclipse_lunar_color
+            EventType.SOLAR_ECLIPSE -> R.color.eclipse_solar_color
+            EventType.LUNAR_ECLIPSE -> R.color.eclipse_lunar_color
             else -> R.color.primary
         }
 
@@ -46,15 +46,15 @@ class EventDetailActivity : AppCompatActivity() {
         binding.eventTypeIcon.setBackgroundColor(color)
 
         // Establecer icono según tipo
-        val iconRes = when (event.type) {
+        val iconRes = when (event.eventType) {
             EventType.SUNRISE -> "🌅"
             EventType.SUNSET -> "🌇"
             EventType.MOONRISE -> "🌙↑"
             EventType.MOONSET -> "🌙↓"
             EventType.FULL_MOON -> "🌕"
             EventType.NEW_MOON -> "🌑"
-            EventType.ECLIPSE_SOLAR -> "🌒☀️"
-            EventType.ECLIPSE_LUNAR -> "🌗🌕"
+            EventType.SOLAR_ECLIPSE -> "🌒☀️"
+            EventType.LUNAR_ECLIPSE -> "🌗🌕"
             else -> "⭐"
         }
         binding.eventTypeIcon.text = iconRes
@@ -65,14 +65,14 @@ class EventDetailActivity : AppCompatActivity() {
 
         // Fecha formateada
         val dateFormat = SimpleDateFormat("EEEE, dd 'de' MMMM 'de' yyyy", Locale("es", "ES"))
-        binding.eventDate.text = dateFormat.format(event.dateTime)
+        binding.eventDate.text = dateFormat.format(Date(event.dateTime))
 
         // Hora formateada
         val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-        binding.eventTime.text = timeFormat.format(event.dateTime)
+        binding.eventTime.text = timeFormat.format(Date(event.dateTime))
 
         // Lugar
-        binding.eventLocation.text = event.location
+        binding.eventLocation.text = event.locationName
         binding.eventCoordinates.text = String.format(
             Locale.getDefault(),
             "Lat: %.4f, Lon: %.4f",
@@ -85,15 +85,15 @@ class EventDetailActivity : AppCompatActivity() {
     }
 
     private fun getEventDescription(event: AstroEvent): String {
-        return when (event.type) {
+        return when (event.eventType) {
             EventType.SUNRISE -> "El sol aparece por el horizonte este. Momento ideal para fotografía matutina."
             EventType.SUNSET -> "El sol desaparece por el horizonte oeste. Espectáculo visual garantizado."
             EventType.MOONRISE -> "La luna emerge sobre el horizonte. Visible durante la noche."
             EventType.MOONSET -> "La luna se oculta bajo el horizonte. Fin del período de visibilidad lunar."
             EventType.FULL_MOON -> "La luna está completamente iluminada. Máxima visibilidad nocturna."
             EventType.NEW_MOON -> "La luna no es visible desde la Tierra. Cielo oscuro ideal para observación estelar."
-            EventType.ECLIPSE_SOLAR -> "La luna pasa frente al sol. Usar protección ocular adecuada."
-            EventType.ECLIPSE_LUNAR -> "La tierra proyecta su sombra sobre la luna. Visible a simple vista."
+            EventType.SOLAR_ECLIPSE -> "La luna pasa frente al sol. Usar protección ocular adecuada."
+            EventType.LUNAR_ECLIPSE -> "La tierra proyecta su sombra sobre la luna. Visible a simple vista."
             else -> "Evento astronómico programado."
         }
     }
@@ -101,12 +101,12 @@ class EventDetailActivity : AppCompatActivity() {
     private fun getAdditionalInfo(event: AstroEvent): String {
         val sb = StringBuilder()
         
-        sb.append("• Tipo: ${getEventTypeName(event.type)}\n")
-        sb.append("• Duración estimada: ${getEventDuration(event.type)}\n")
-        sb.append("• Visibilidad: ${getVisibilityInfo(event.type)}\n")
+        sb.append("• Tipo: ${getEventTypeName(event.eventType)}\n")
+        sb.append("• Duración estimada: ${getEventDuration(event.eventType)}\n")
+        sb.append("• Visibilidad: ${getVisibilityInfo(event.eventType)}\n")
         
-        if (event.type == EventType.ECLIPSE_SOLAR || event.type == EventType.ECLIPSE_LUNAR) {
-            sb.append("• ⚠️ Importante: ${getEclipseWarning(event.type)}\n")
+        if (event.eventType == EventType.SOLAR_ECLIPSE || event.eventType == EventType.LUNAR_ECLIPSE) {
+            sb.append("• ⚠️ Importante: ${getEclipseWarning(event.eventType)}\n")
         }
         
         return sb.toString()
@@ -120,8 +120,9 @@ class EventDetailActivity : AppCompatActivity() {
             EventType.MOONSET -> "Puesta de la Luna"
             EventType.FULL_MOON -> "Luna Llena"
             EventType.NEW_MOON -> "Luna Nueva"
-            EventType.ECLIPSE_SOLAR -> "Eclipse Solar"
-            EventType.ECLIPSE_LUNAR -> "Eclipse Lunar"
+            EventType.SOLAR_ECLIPSE -> "Eclipse Solar"
+            EventType.LUNAR_ECLIPSE -> "Eclipse Lunar"
+            else -> type.displayName
         }
     }
 
@@ -130,7 +131,8 @@ class EventDetailActivity : AppCompatActivity() {
             EventType.SUNRISE, EventType.SUNSET -> "2-5 minutos"
             EventType.MOONRISE, EventType.MOONSET -> "3-7 minutos"
             EventType.FULL_MOON, EventType.NEW_MOON -> "Todo el día"
-            EventType.ECLIPSE_SOLAR, EventType.ECLIPSE_LUNAR -> "1-3 horas"
+            EventType.SOLAR_ECLIPSE, EventType.LUNAR_ECLIPSE -> "1-3 horas"
+            else -> "Variable"
         }
     }
 
@@ -140,15 +142,16 @@ class EventDetailActivity : AppCompatActivity() {
             EventType.MOONRISE, EventType.MOONSET -> "Depende de la fase lunar"
             EventType.FULL_MOON -> "Visible toda la noche si el cielo está despejado"
             EventType.NEW_MOON -> "No visible"
-            EventType.ECLIPSE_SOLAR -> "Visible solo en zona de totalidad/parcialidad"
-            EventType.ECLIPSE_LUNAR -> "Visible desde todo el hemisferio nocturno"
+            EventType.SOLAR_ECLIPSE -> "Visible solo en zona de totalidad/parcialidad"
+            EventType.LUNAR_ECLIPSE -> "Visible desde todo el hemisferio nocturno"
+            else -> "Consultar detalles específicos"
         }
     }
 
     private fun getEclipseWarning(type: EventType): String {
         return when (type) {
-            EventType.ECLIPSE_SOLAR -> "Nunca mires directamente al sol sin protección certificada"
-            EventType.ECLIPSE_LUNAR -> "Seguro para observar a simple vista"
+            EventType.SOLAR_ECLIPSE -> "Nunca mires directamente al sol sin protección certificada"
+            EventType.LUNAR_ECLIPSE -> "Seguro para observar a simple vista"
             else -> ""
         }
     }
