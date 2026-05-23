@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary brand color -->
+    <color name="primary">#1a237e</color>
+    <color name="primary_dark">#0d47a1</color>
+    <color name="primary_light">#534ba9</color>
+    <color name="accent">#ff6f00</color>
+
+    <!-- Background colors -->
+    <color name="background">#f5f5f5</color>
+    <color name="card_background">#ffffff</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9e9e9e</color>
+
+    <!-- Event type colors -->
+    <color name="sun_events">#ff9800</color>
+    <color name="moon_events">#9c27b0</color>
+    <color name="moon_phases">#3f51b5</color>
+    <color name="eclipse_events">#f44336</color>
+    <color name="other_events">#009688</color>
+    
+    <!-- Specific event type colors for detail view -->
+    <color name="sunrise_color">#ff9800</color>
+    <color name="sunset_color">#ff5722</color>
+    <color name="moonrise_color">#e1bee7</color>
+    <color name="moonset_color">#9c27b0</color>
+    <color name="full_moon_color">#ffd700</color>
+    <color name="new_moon_color">#424242</color>
+    <color name="eclipse_solar_color">#ffeb3b</color>
+    <color name="eclipse_lunar_color">#d32f2f</color>
+
+    <!-- Status colors -->
+    <color name="success">#4caf50</color>
+    <color name="error">#f44336</color>
+    <color name="warning">#ff9800</color>
+</resources>

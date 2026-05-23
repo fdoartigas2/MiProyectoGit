@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AstroEventos</string>
+    
+    <!-- Filters -->
+    <string name="daily">Diario</string>
+    <string name="weekly">Semanal</string>
+    <string name="monthly">Mensual</string>
+    
+    <!-- Location -->
+    <string name="location_label">Ubicación:</string>
+    <string name="location_default">Obteniendo ubicación…</string>
+    
+    <!-- Permissions -->
+    <string name="permission_rationale">La aplicación necesita acceso a la ubicación para mostrar los eventos astronómicos en tu zona.</string>
+    <string name="permission_denied">Permiso de ubicación denegado. La aplicación no puede funcionar sin él.</string>
+    <string name="grant">Conceder</string>
+    <string name="settings">Configuración</string>
+    
+    <!-- Event Types -->
+    <string name="event_sunrise">Salida del Sol</string>
+    <string name="event_sunset">Puesta del Sol</string>
+    <string name="event_moonrise">Salida de la Luna</string>
+    <string name="event_moonset">Puesta de la Luna</string>
+    <string name="event_solar_eclipse">Eclipse Solar</string>
+    <string name="event_lunar_eclipse">Eclipse Lunar</string>
+    <string name="event_new_moon">Luna Nueva</string>
+    <string name="event_first_quarter">Cuarto Creciente</string>
+    <string name="event_full_moon">Luna Llena</string>
+    <string name="event_last_quarter">Cuarto Menguante</string>
+    <string name="event_meteor_shower">Lluvia de Meteoros</string>
+    
+    <!-- Menu -->
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_settings">Configuración</string>
+    
+    <!-- Messages -->
+    <string name="loading_events">Cargando eventos…</string>
+    <string name="no_events">No hay eventos para mostrar</string>
+    <string name="error_loading">Error al cargar los eventos</string>
+</resources>
